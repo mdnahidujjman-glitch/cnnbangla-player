@@ -2,12 +2,12 @@ workflows:
   android-apk-build:
     name: Android APK Build
     max_build_duration: 60
-    environment:
-      vars:
-        JAVA_HOME: $JAVA_HOME_17_X64
     scripts:
       - name: Build debug APK
         script: |
+          if command -v /usr/libexec/java_home >/dev/null 2>&1; then
+            export JAVA_HOME=$(/usr/libexec/java_home -v 17 2>/dev/null || /usr/libexec/java_home)
+          fi
           chmod +x gradlew
           ./gradlew assembleDebug
     artifacts:
