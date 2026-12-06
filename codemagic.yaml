@@ -1,1 +1,10 @@
-
+workflows:
+  android-apk-build:
+    name: Android APK Build
+    max_build_duration: 60
+    scripts:
+      - name: Build debug APK
+        script: |
+          ./gradlew assembleDebug
+    artifacts:
+      - app/build/outputs/**/*.apk
